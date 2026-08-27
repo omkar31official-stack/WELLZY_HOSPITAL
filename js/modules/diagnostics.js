@@ -126,3 +126,6 @@ const DiagnosticsModule = (() => {
 
   return { render, afterRender };
 })();
+
+window.DiagnosticsModule = DiagnosticsModule;
+

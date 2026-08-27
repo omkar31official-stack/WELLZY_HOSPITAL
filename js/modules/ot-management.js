@@ -159,3 +159,6 @@ const OTModule = (() => {
 
   return { render, afterRender };
 })();
+
+window.OTModule = OTModule;
+

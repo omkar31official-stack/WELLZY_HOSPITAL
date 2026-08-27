@@ -106,3 +106,6 @@ const DoctorsModule = (() => {
 
   return { render, afterRender };
 })();
+
+window.DoctorsModule = DoctorsModule;
+

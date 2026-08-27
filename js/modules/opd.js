@@ -116,3 +116,6 @@ const OPDModule = (() => {
 
   return { render, afterRender };
 })();
+
+window.OPDModule = OPDModule;
+

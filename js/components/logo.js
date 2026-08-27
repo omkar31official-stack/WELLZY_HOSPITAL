@@ -50,6 +50,7 @@ const WellzyLogo = {
   }
 };
 
-// Export for module use
+// Export for module & browser global use
 if (typeof module !== 'undefined') module.exports = WellzyLogo;
+window.WellzyLogo = WellzyLogo;
 

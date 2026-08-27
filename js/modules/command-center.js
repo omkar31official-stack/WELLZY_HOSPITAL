@@ -304,3 +304,6 @@ const CommandCenter = (() => {
     afterRender
   };
 })();
+
+window.CommandCenter = CommandCenter;
+

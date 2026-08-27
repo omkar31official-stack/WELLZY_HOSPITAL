@@ -232,3 +232,6 @@ const PatientsModule = (() => {
 
   return { render, afterRender };
 })();
+
+window.PatientsModule = PatientsModule;
+

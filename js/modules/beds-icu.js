@@ -244,3 +244,6 @@ const BedsModule = (() => {
 
   return { render, afterRender };
 })();
+
+window.BedsModule = BedsModule;
+

@@ -126,3 +126,6 @@ const DigitalTwinModule = (() => {
 
   return { render, afterRender, runSimulation };
 })();
+
+window.DigitalTwinModule = DigitalTwinModule;
+

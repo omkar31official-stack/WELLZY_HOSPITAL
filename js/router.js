@@ -67,29 +67,54 @@ const WellzyRouter = (() => {
       setTimeout(() => {
         if (currentRoute === path) {
           // Render Module
-          if (window[route.module] && typeof window[route.module].render === 'function') {
+          const targetModule = window[route.module] || (function() {
+            try { return eval(route.module); } catch(e) { return null; }
+          })();
+
+          if (targetModule && typeof targetModule.render === 'function') {
             container.innerHTML = `
               <div class="page-header animate-fade-in">
                 <h1 class="page-title">${route.name}</h1>
               </div>
               <div class="animate-fade-in-up">
-                ${window[route.module].render()}
+                ${targetModule.render()}
               </div>
             `;
             // Call post-render hook if exists (for charts, event listeners, etc)
-            if (typeof window[route.module].afterRender === 'function') {
-              window[route.module].afterRender();
+            if (typeof targetModule.afterRender === 'function') {
+              targetModule.afterRender();
             }
             lucide.createIcons();
           } else {
-            container.innerHTML = `<div class="panel"><h3>Module Not Implemented Yet</h3><p>The ${route.name} module is scheduled for a future phase.</p></div>`;
+            console.error(`Module initialization error: Global '${route.module}' is missing or invalid in ${route.script}`);
+            container.innerHTML = `
+              <div class="panel" style="border-color: var(--status-critical-border); background: var(--bg-surface-overlay);">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+                  <i data-lucide="alert-circle" style="color:var(--status-critical);width:24px;height:24px;"></i>
+                  <h3 style="margin:0;color:var(--status-critical);">Module Initialization Error</h3>
+                </div>
+                <p style="color:var(--text-secondary);margin-bottom:16px;">The system was unable to initialize <strong>${route.name}</strong> (Expected Global: <code>window.${route.module}</code>).</p>
+                <button class="btn btn-primary btn-sm" onclick="WellzyRouter.navigate('${path}')"><i data-lucide="refresh-cw"></i> Retry Loading Module</button>
+              </div>
+            `;
+            lucide.createIcons();
           }
         }
-      }, 300);
+      }, 100);
 
     } catch (err) {
-      console.error('Failed to load module:', err);
-      container.innerHTML = `<div class="panel" style="border-color:var(--status-critical);"><h3>Error Loading Module</h3><p>${err.message}</p></div>`;
+      console.error('Failed to load module script:', err);
+      container.innerHTML = `
+        <div class="panel" style="border-color: var(--status-critical-border); background: var(--bg-surface-overlay);">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <i data-lucide="wifi-off" style="color:var(--status-critical);width:24px;height:24px;"></i>
+            <h3 style="margin:0;color:var(--status-critical);">Failed to Load Module Script</h3>
+          </div>
+          <p style="color:var(--text-secondary);margin-bottom:16px;">Network or script loading error for <code>${route.script}</code>: ${err.message}</p>
+          <button class="btn btn-primary btn-sm" onclick="WellzyRouter.navigate('${path}')"><i data-lucide="refresh-cw"></i> Retry</button>
+        </div>
+      `;
+      lucide.createIcons();
     }
   }
 
@@ -100,7 +125,7 @@ const WellzyRouter = (() => {
         return;
       }
       const script = document.createElement('script');
-      script.src = src;
+      script.src = src.includes('?') ? src : `${src}?v=1.2.0`;
       script.onload = () => {
         loadedScripts.add(src);
         resolve();
@@ -116,3 +141,6 @@ const WellzyRouter = (() => {
   };
 
 })();
+
+window.WellzyRouter = WellzyRouter;
+

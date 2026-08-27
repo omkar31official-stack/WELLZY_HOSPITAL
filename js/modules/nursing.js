@@ -161,3 +161,6 @@ const NursingModule = (() => {
 
   return { render, afterRender };
 })();
+
+window.NursingModule = NursingModule;
+

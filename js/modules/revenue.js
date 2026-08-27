@@ -133,3 +133,6 @@ const RevenueModule = (() => {
 
   return { render, afterRender };
 })();
+
+window.RevenueModule = RevenueModule;
+

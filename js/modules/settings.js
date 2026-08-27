@@ -56,3 +56,6 @@ const SettingsModule = (() => {
 
   return { render, afterRender };
 })();
+
+window.SettingsModule = SettingsModule;
+

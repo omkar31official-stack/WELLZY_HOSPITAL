@@ -151,3 +151,6 @@ const PharmacyModule = (() => {
 
   return { render, afterRender };
 })();
+
+window.PharmacyModule = PharmacyModule;
+

@@ -123,3 +123,6 @@ const EmergencyModule = (() => {
 
   return { render, afterRender };
 })();
+
+window.EmergencyModule = EmergencyModule;
+

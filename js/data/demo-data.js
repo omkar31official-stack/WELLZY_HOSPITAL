@@ -704,3 +704,6 @@ const DemoData = (() => {
     medications
   };
 })();
+
+window.DemoData = DemoData;
+

@@ -192,3 +192,6 @@ const InsuranceModule = (() => {
 
   return { render, afterRender };
 })();
+
+window.InsuranceModule = InsuranceModule;
+

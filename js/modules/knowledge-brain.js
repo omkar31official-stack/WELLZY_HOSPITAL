@@ -127,3 +127,6 @@ const KnowledgeBrainModule = (() => {
 
   return { render, afterRender };
 })();
+
+window.KnowledgeBrainModule = KnowledgeBrainModule;
+

@@ -98,6 +98,8 @@ const WellzyApp = (() => {
       // If no hash, go to command center
       if (!window.location.hash) {
         WellzyRouter.navigate('command-center');
+      } else {
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
       }
     }
   }
@@ -223,3 +225,6 @@ const WellzyApp = (() => {
   };
 
 })();
+
+window.WellzyApp = WellzyApp;
+
